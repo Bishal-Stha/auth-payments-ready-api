@@ -13,5 +13,5 @@ Scaffolded configuration, dependencies, and environment template. Building incre
 - [x] Argon2 + JWT auth with refresh rotation and logout revocation
 - [x] Services CRUD with pagination, search, RBAC, and ownership isolation
 - [x] Orders with idempotency keys, signed webhooks, and admin endpoints
-- [ ] Rate limiting, seed script, Dockerfile, and Docker Compose
+- [x] Rate limiting, seed script, Dockerfile, and Docker Compose
 - [ ] Automated tests and coverage report

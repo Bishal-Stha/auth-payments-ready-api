@@ -4,6 +4,7 @@ from fastapi import FastAPI
 
 from app.config import get_settings
 from app.errors import register_exception_handlers
+from app.rate_limit import RateLimitMiddleware, SlidingWindowRateLimiter
 from app.routers import admin, auth, orders, services, webhooks
 
 
@@ -19,6 +20,10 @@ def create_app() -> FastAPI:
         ),
     )
     register_exception_handlers(app)
+
+    rate_limiter = SlidingWindowRateLimiter(window_seconds=settings.rate_limit_window_seconds)
+    app.state.rate_limiter = rate_limiter
+    app.add_middleware(RateLimitMiddleware, limiter=rate_limiter)
 
     @app.get("/health", tags=["health"])
     def health() -> dict[str, str]:
