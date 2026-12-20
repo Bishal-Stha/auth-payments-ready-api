@@ -11,7 +11,7 @@ Scaffolded configuration, dependencies, and environment template. Building incre
 - [x] Project scaffold & environment config
 - [x] Database, SQLAlchemy models, Alembic migrations, and error format
 - [x] Argon2 + JWT auth with refresh rotation and logout revocation
-- [ ] Services CRUD with pagination, search, RBAC, and ownership isolation
+- [x] Services CRUD with pagination, search, RBAC, and ownership isolation
 - [ ] Orders with idempotency keys, signed webhooks, and admin endpoints
 - [ ] Rate limiting, seed script, Dockerfile, and Docker Compose
 - [ ] Automated tests and coverage report
