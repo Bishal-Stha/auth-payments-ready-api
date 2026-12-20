@@ -14,4 +14,4 @@ Scaffolded configuration, dependencies, and environment template. Building incre
 - [x] Services CRUD with pagination, search, RBAC, and ownership isolation
 - [x] Orders with idempotency keys, signed webhooks, and admin endpoints
 - [x] Rate limiting, seed script, Dockerfile, and Docker Compose
-- [ ] Automated tests and coverage report
+- [x] Automated tests and coverage report (33 passing, 95% coverage)
