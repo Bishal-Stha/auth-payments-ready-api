@@ -9,7 +9,7 @@ A production-style FastAPI + PostgreSQL API for a local-business service booking
 Scaffolded configuration, dependencies, and environment template. Building incrementally:
 
 - [x] Project scaffold & environment config
-- [ ] Database, SQLAlchemy models, Alembic migrations, and error format
+- [x] Database, SQLAlchemy models, Alembic migrations, and error format
 - [ ] Argon2 + JWT auth with refresh rotation and logout revocation
 - [ ] Services CRUD with pagination, search, RBAC, and ownership isolation
 - [ ] Orders with idempotency keys, signed webhooks, and admin endpoints
