@@ -4,7 +4,7 @@ from fastapi import FastAPI
 
 from app.config import get_settings
 from app.errors import register_exception_handlers
-from app.routers import auth, services
+from app.routers import admin, auth, orders, services, webhooks
 
 
 def create_app() -> FastAPI:
@@ -26,6 +26,9 @@ def create_app() -> FastAPI:
 
     app.include_router(auth.router)
     app.include_router(services.router)
+    app.include_router(orders.router)
+    app.include_router(webhooks.router)
+    app.include_router(admin.router)
     return app
 
 
