@@ -64,6 +64,11 @@ docker compose up --build
 
 `docker-compose.yml` starts PostgreSQL (`postgres:16-alpine`) with a healthcheck and named volume, waits until the database is healthy, runs `alembic upgrade head`, and starts the API on port `8000`.
 
+## Deploy to Render or Railway
+
+- **Render (`render.yaml`):** Create a new Blueprint from this repository. Render provisions the `auth-payments-db` PostgreSQL database, wires `DATABASE_URL`, generates `JWT_SECRET_KEY` and `WEBHOOK_SECRET`, runs `alembic upgrade head && uvicorn app.main:app --host 0.0.0.0 --port $PORT`, and checks `/health`.
+- **Railway (`railway.toml`):** Create a new project from this repository and attach a PostgreSQL service. Set `DATABASE_URL`, `JWT_SECRET_KEY`, and `WEBHOOK_SECRET` in the service variables; `railway.toml` builds from `Dockerfile`, runs `alembic upgrade head && uvicorn app.main:app --host 0.0.0.0 --port ${PORT:-8000}`, and checks `/health`.
+
 ## Tests & Coverage
 
 Run the test suite with:
